@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+</head>
+<body>
+
+<input type="text">
+<button onclick="send()">Send</button>
+
+<div id="messages"></div>
+
+<script>
+    const socket = new WebSocket("ws://" + window.location.host + "/ws/chat/");
+
+    socket.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+        document.getElementById("messages").innerHTML += "<p>" + data.message + "</p>";
+    }
+
+    function sendMsg() {
+        const input = document.getElementById("messageInput");
+        socket.send(JSON.stringify({ "message": input.value }));
+        input.value = "";
+    }
+     
+</script>
+
+</body>
+</html>

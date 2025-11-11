@@ -1,0 +1,40 @@
+# Python cache / bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+env/
+.venv/
+.env/
+
+# Django stuff
+db.sqlite3
+media/
+staticfiles/         # (only if you collect static during deployment)
+
+# Secret config files
+*.env
+.env*
+*.ini
+*.cfg
+secrets.json
+
+# IDE / Editor stuff
+.vscode/
+.idea/
+
+# Logs & Dump files
+*.log
+*.pot
+*.pyc
+*.swp
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Pip package dependency folders (not needed, use requirements.txt)
+pip-wheel-metadata/
